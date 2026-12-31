@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>연혁과 조직도 관리 | 성남·광주 정보교육연구회</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#071324;--blue:#225fe8;--text:#142239;--muted:#51627b;--line:#dbe2ee}
+body{margin:0;background:#f5f7fb;color:var(--text);font:16px/1.6 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{width:min(940px,calc(100% - 40px));margin:auto}
+header{background:var(--navy);color:white}
+header .wrap,.line,.tools,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .wrap,.line{justify-content:space-between}
+header .wrap{padding:19px 0;font-weight:720}
+header a{font-size:14px;color:#d9e6ff;text-decoration:none}
+a:hover{text-decoration:underline}
+main{padding:42px 0 68px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(27px,4vw,34px);letter-spacing:-.055em;line-height:1.4}
+h2{font-size:22px;letter-spacing:-.04em}
+h2 small{color:var(--blue);font-size:15px;margin-left:7px}
+p{color:var(--muted);margin-top:6px;font-size:15px}
+nav{display:flex;gap:20px;margin:22px 0 26px;font-size:15px}
+nav a{color:var(--blue);font-weight:700;text-decoration:none}
+section,.load{background:white;border:1px solid var(--line);padding:clamp(18px,3.6vw,32px);border-radius:16px;margin-top:20px;scroll-margin-top:20px}
+section>p{font-size:14px}
+.entry{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.entry>.line{margin-bottom:12px}
+.idx{font-size:14px;font-weight:750;color:var(--muted)}
+.tools{gap:6px;flex-wrap:nowrap}
+.fields{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:14px}
+#organization .fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+label{display:block;min-width:0;font-size:14px;font-weight:680}
+label.full{grid-column:1/-1}
+label span{color:var(--blue)}
+input,textarea,select,button,.button{font:inherit;letter-spacing:inherit;color:inherit;border:1px solid #bfccdf;border-radius:8px;background:white}
+input,textarea,select{display:block;min-width:0;width:100%;font-size:16px;font-weight:400;margin-top:5px;padding:10px 12px;line-height:1.5;min-height:46px}
+input[type=date]{appearance:none}
+textarea{resize:vertical}
+button,.button{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;min-height:42px;line-height:1.4;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+button:hover:enabled,.button:hover{background:#f1f5fb}
+button:disabled{opacity:.4;cursor:default}
+.tools button{min-height:36px;min-width:36px;padding:6px 10px}
+.remove{color:#ac2738}
+.add{color:#174cc3;background:#f1f6ff;border-color:#c8d9fc}
+.add:hover:enabled{background:#e3edff}
+.primary,.primary:hover:enabled{background:var(--blue);color:white;border-color:var(--blue)}
+.primary:hover:enabled{background:#114dcf}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.empty{color:var(--muted);background:#f5f7fb;text-align:center;font-size:14px;padding:22px 12px;border-radius:9px;margin-top:18px}
+#publish{border-top:4px solid var(--blue)}
+ol{padding-left:23px;font-size:15px}
+li{margin:5px 0}
+li::marker{color:var(--blue);font-weight:700}
+code{font-size:.94em;color:#1649ac}
+.actions{margin-top:20px}
+.actions>*{min-height:48px;font-size:15px}
+.actions a{color:#124ab9}
+#status{margin:14px 0 0;color:#1545a5;font-weight:600}
+#status:empty{margin:0}
+.error,#status.error{color:#a22237}
+details{margin-top:16px;font-size:14px}
+summary{cursor:pointer;font-weight:700}
+#json{background:#f8faff;font:13px/1.65 monospace;white-space:pre-wrap;word-break:break-all;margin:10px 0}
+[hidden]{display:none!important}
+@media(max-width:680px){
+  .wrap{width:calc(100% - 28px)}
+  main{padding:27px 0 40px}
+  header .wrap{font-size:14px;gap:6px;padding:16px 0}
+  header a{font-size:13px}
+  section{padding:18px 15px}
+  h2{font-size:20px}
+  .fields,#organization .fields{grid-template-columns:minmax(0,1fr);gap:12px}
+  .line{gap:7px}
+  .add{padding:8px 11px}
+  .actions>*{width:100%}
+  .tools button{min-width:40px;min-height:40px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span>성남·광주 정보교육연구회</span><a href="./">홈으로 ↗</a></div></header>
+<main class="wrap">
+  <h1>연혁과 조직도 관리</h1>
+  <p>이 화면의 변경 사항은 자동으로 저장되지 않습니다. 편집을 마치면 아래에서 데이터를 복사해 GitHub에 반영해 주세요.</p>
+  <div class="load" id="load" role="status">현재 홈페이지의 데이터를 불러오고 있습니다.</div>
+  <form id="editor" hidden>
+    <nav aria-label="편집 항목"><a href="#history">연혁</a><a href="#organization">조직도</a><a href="#publish">저장 방법</a></nav>
+    <section id="history">
+      <div class="line"><h2>연혁<small id="historyCount"></small></h2><button type="button" class="add" data-add="history">＋ 연혁 추가</button></div>
+      <p>날짜와 제목은 필수입니다. 화살표로 항목 순서를 바꿀 수 있습니다.</p>
+      <div id="historyRows"></div>
+    </section>
+    <section id="organization">
+      <div class="line"><h2>조직도<small id="organizationCount"></small></h2><button type="button" class="add" data-add="organization">＋ 직책 추가</button></div>
+      <p>직책만 필수입니다. 상위 직책을 먼저 입력한 뒤 해당 직책을 선택하세요. 최상위 직책은 ‘없음’으로 둡니다.</p>
+      <p>홈페이지에 공개해도 되는 이름과 담당 업무만 입력하세요.</p>
+      <div id="organizationRows"></div>
+    </section>
+    <section id="publish">
+      <h2>홈페이지에 반영하기</h2>
+      <ol>
+        <li>연혁과 조직도를 확인한 뒤 <strong>전체 데이터 복사</strong>를 누릅니다.</li>
+        <li>GitHub에서 <code>records.json</code> 편집 화면을 열고, 기존 내용을 모두 선택한 뒤 복사한 내용으로 바꿉니다.</li>
+        <li>변경 내용을 확인하고 <strong>Commit changes…</strong>를 눌러 저장합니다. 홈페이지에 반영되기까지 몇 분 걸릴 수 있습니다.</li>
+      </ol>
+      <p>저장소 편집 권한은 GitHub에서 확인합니다. 이 페이지를 새로 고치거나 닫으면 입력한 내용이 사라집니다.</p>
+      <div class="actions">
+        <button type="submit" class="primary">전체 데이터 복사</button>
+        <a class="button" id="editLink" href="https://github.com/sg-infoedu/sg-infoedu.github.io/edit/main/records.json" target="_blank" rel="noopener noreferrer" hidden>GitHub에서 편집 ↗</a>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <details id="manual" hidden>
+        <summary>직접 복사할 데이터 보기</summary>
+        <textarea rows="9" readonly id="json" spellcheck="false" aria-label="연혁과 조직도 전체 JSON 데이터"></textarea>
+        <button type="button" id="selectAll">텍스트 전체 선택</button>
+      </details>
+    </section>
+  </form>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const editor = byId('editor'), message = byId('status'), manual = byId('manual'), result = byId('json');
+const fields = {history:['date','title','description'], organization:['role','name','parent','duty']};
+const labels = {date:'날짜',title:'제목',description:'내용',role:'직책',name:'이름',parent:'상위 직책',duty:'담당 업무'};
+const names = {history:'연혁',organization:'직책'};
+let data = null, revision = 0, dirty = false;
+
+function validFormat(obj) {
+  return obj && typeof obj === 'object' && Object.keys(obj).length === 2 &&
+    Object.entries(fields).every(([key, keys]) => Array.isArray(obj[key]) && obj[key].every(row =>
+      row && typeof row === 'object' && Object.keys(row).length === keys.length &&
+      keys.every(k => typeof row[k] === 'string') &&
+      (key !== 'history' || (/^\d{4}-\d{2}-\d{2}$/.test(row.date) && row.title.trim())) &&
+      (key !== 'organization' || row.role.trim())
+    ));
+}
+function invalidate() {
+  revision++;
+  dirty = true;
+  byId('editLink').hidden = manual.hidden = true;
+  manual.open = false;
+  result.value = message.textContent = '';
+  for (const field of editor.querySelectorAll('input,select')) field.setCustomValidity('');
+}
+function el(tag,cls,text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function choices() {
+  const roles = new Set(data.organization.map(row => row.role.trim()).filter(Boolean));
+  editor.querySelectorAll('#organizationRows select').forEach((select,i) => {
+    const row = data.organization[i];
+    select.replaceChildren(new Option('없음 (최상위)', ''));
+    for (const role of roles) if (role !== row.role.trim()) select.add(new Option(role,role));
+    if (row.parent && (!roles.has(row.parent) || row.role.trim() === row.parent)) {
+      select.add(new Option(row.parent + ' (다시 선택)',row.parent));
+    }
+    select.value = row.parent;
+  });
+}
+function draw(key) {
+  const rows = data[key], target = byId(key+'Rows');
+  target.replaceChildren();
+  byId(key+'Count').textContent = rows.length + '개';
+  if (!rows.length) target.append(el('div','empty','등록된 '+(key === 'history' ? '연혁이' : '직책이')+' 없습니다.'));
+  rows.forEach((row,i) => {
+    const entry = el('div','entry'), heading = el('div','line'), tools = el('div','tools');
+    const index = names[key]+' '+(i+1);
+    entry.setAttribute('role','group');
+    entry.setAttribute('aria-label',index);
+    heading.append(el('span','idx',index),tools);
+    for (const [action,label,title] of [[-1,'↑','위로 이동'],[1,'↓','아래로 이동'],[0,'삭제','삭제']]) {
+      const button = el('button',action ? '' : 'remove',label);
+      button.type='button';
+      button.setAttribute('aria-label',index+' '+title);
+      button.disabled = i+action < 0 || i+action >= rows.length;
+      button.addEventListener('click',() => {
+        if (!action) {
+          const parent = key==='organization' && row.role.trim();
+          const detach = parent && !rows.some(other => other!==row && other.role.trim()===parent) &&
+            rows.some(other => other.parent===parent);
+          if (!confirm(index+' 항목을 삭제할까요?'+(detach ? ' 하위 직책은 최상위로 이동합니다.' : ''))) return;
+          rows.splice(i,1);
+          if (detach) rows.forEach(other => { if (other.parent===parent) other.parent=''; });
+        } else [rows[i],rows[i+action]] = [rows[i+action],row];
+        invalidate();
+        draw(key);
+        const focusRow = target.children[Math.min(i+action,rows.length-1)];
+        (focusRow?.querySelector('input') || byId(key).querySelector('.add')).focus();
+      });
+      tools.append(button);
+    }
+    const grid = el('div','fields');
+    for (const field of fields[key]) {
+      const multiline = field==='description' || field==='duty';
+      const label = el('label',multiline ? 'full' : '',labels[field]);
+      const control = el(multiline ? 'textarea' : field==='parent' ? 'select' : 'input');
+      if (field==='date') control.type='date';
+      if (multiline) control.rows=2;
+      if (['date','title','role'].includes(field)) {
+        control.required = true;
+        label.append(el('span','',' *'));
+      }
+      control.autocomplete='off';
+      control.dataset.field = field;
+      control.value = row[field];
+      const originalRole = row.role?.trim();
+      let priorRole = originalRole;
+      control.addEventListener('input',() => {
+        row[field] = control.value;
+        invalidate();
+      });
+      if (field==='role') control.addEventListener('change',() => {
+        const next = row.role.trim();
+        if (priorRole && next && priorRole!==next && !rows.some(other => other!==row && other.role.trim()===priorRole)) {
+          rows.forEach(other => { if (other.parent===priorRole) other.parent=next; });
+        }
+        if (next) priorRole=next;
+        choices();
+      });
+      label.append(control);
+      grid.append(label);
+    }
+    entry.append(heading,grid);
+    target.append(entry);
+  });
+  if (key==='organization') choices();
+}
+for (const button of editor.querySelectorAll('[data-add]')) button.addEventListener('click',() => {
+  if (!data) return;
+  const key = button.dataset.add;
+  data[key].push(Object.fromEntries(fields[key].map(k => [k,''])));
+  invalidate();
+  draw(key);
+  byId(key+'Rows').lastElementChild.querySelector('input').focus();
+});
+
+function validate() {
+  const roles = data.organization.map(row => row.role.trim());
+  const parentFields = editor.querySelectorAll('#organizationRows select');
+  for (const input of editor.querySelectorAll('input[required]')) {
+    input.setCustomValidity(input.value.trim() ? '' : '필수 항목을 입력해 주세요.');
+  }
+  data.organization.forEach((row,i) => {
+    let parent = row.parent;
+    const visited = new Set([roles[i]]);
+    while (parent) {
+      const at = roles.indexOf(parent);
+      if (at < 0 || at !== roles.lastIndexOf(parent)) {
+        parentFields[i].setCustomValidity('상위 직책을 하나로 구분할 수 있도록 직책을 확인해 주세요.');
+        break;
+      }
+      if (visited.has(parent)) {
+        parentFields[i].setCustomValidity('상위 직책이 서로 순환하지 않도록 선택해 주세요.');
+        break;
+      }
+      visited.add(parent);
+      parent = data.organization[at].parent;
+    }
+  });
+  return editor.reportValidity();
+}
+function selectText() {result.focus();result.select();result.setSelectionRange(0,result.value.length);}
+byId('selectAll').addEventListener('click',selectText);
+editor.addEventListener('submit',async event => {
+  event.preventDefault();
+  if (!data || !validate()) return;
+  const snapshot = {};
+  for (const [key,keys] of Object.entries(fields)) {
+    snapshot[key] = data[key].map(row => Object.fromEntries(keys.map(k => [k,row[k].trim()])));
+  }
+  const payload = JSON.stringify(snapshot,null,2)+'\n';
+  const at = revision;
+  result.value = payload;
+  manual.hidden = false;
+  try {
+    await navigator.clipboard.writeText(payload);
+    if (at!==revision) return;
+    dirty=false;
+    message.className='';
+    message.textContent='복사했습니다. 아직 홈페이지에는 반영되지 않았습니다. GitHub에서 붙여넣고 저장해 주세요.';
+  } catch {
+    if (at!==revision) return;
+    manual.open=true;
+    message.className='error';
+    message.textContent='자동 복사를 사용할 수 없습니다. 아래 전체 텍스트를 직접 복사한 뒤 GitHub에서 붙여넣으세요.';
+    selectText();
+  }
+  byId('editLink').hidden=false;
+});
+window.addEventListener('beforeunload',event => {
+  if (dirty) {event.preventDefault();event.returnValue=true;}
+});
+async function load() {
+  const banner=byId('load');
+  banner.textContent='현재 홈페이지의 데이터를 불러오고 있습니다.';
+  try {
+    const response=await fetch('./records.json', {cache:'no-store'});
+    if (!response.ok) throw Error();
+    const records=await response.json();
+    if (!validFormat(records)) throw Error();
+    data=records;
+    draw('history');
+    draw('organization');
+    banner.hidden=true;
+    editor.hidden=false;
+  } catch {
+    data=null;
+    editor.hidden=true;
+    banner.hidden=false;
+    banner.replaceChildren(el('strong','error','기존 데이터를 불러오지 못해 편집을 중단했습니다.'));
+    banner.append(el('p','','홈페이지에서 관리 화면을 열었는지, records.json의 내용이 올바른지 확인해 주세요.'));
+    const retry=el('button','add','다시 불러오기');
+    retry.style.marginTop='16px';
+    retry.type='button';
+    retry.addEventListener('click',load);
+    banner.append(retry);
+  }
+}
+load();
+</script>
+</body>
+</html>
