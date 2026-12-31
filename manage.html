@@ -34,6 +34,7 @@ section>p{font-size:14px}
 .tools{gap:6px;flex-wrap:nowrap}
 .fields{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:14px}
 #organization .fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+#schools .fields{grid-template-columns:minmax(0,2fr) minmax(155px,1fr)}
 #resources .fields{grid-template-columns:minmax(160px,1fr) minmax(0,1.85fr) minmax(140px,1fr)}
 .drive-tools{grid-column:1/-1;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:-4px;font-size:14px}
 .drive-tools a{color:#174cc3;text-decoration:underline;text-underline-offset:3px;font-weight:650}
@@ -82,7 +83,7 @@ summary{cursor:pointer;font-weight:700}
   header a{font-size:13px}
   section{padding:18px 15px}
   h2{font-size:20px}
-  .fields,#organization .fields,#resources .fields{grid-template-columns:minmax(0,1fr);gap:12px}
+  .fields,#organization .fields,#resources .fields,#schools .fields{grid-template-columns:minmax(0,1fr);gap:12px}
   nav{gap:8px 14px;font-size:14px}
   nav a:last-child{margin:0}
   .line{gap:7px}
@@ -96,10 +97,10 @@ summary{cursor:pointer;font-weight:700}
 <header><div class="wrap"><span>성남·광주 정보교육연구회</span><a href="./">홈으로 ↗</a></div></header>
 <main class="wrap">
   <h1>홈페이지 관리</h1>
-  <p>수정한 뒤 맨 아래에서 전체 데이터를 복사해 GitHub에 저장하세요. 네 항목이 한 번에 반영됩니다.</p>
+  <p>수정한 뒤 맨 아래에서 전체 데이터를 복사해 GitHub에 저장하세요. 다섯 항목이 한 번에 반영됩니다.</p>
   <div class="load" id="load" role="status">현재 홈페이지의 데이터를 불러오고 있습니다.</div>
   <form id="editor" hidden>
-    <nav aria-label="편집 항목"><a href="#history">연혁</a><a href="#organization">조직도</a><a href="#resources">자료실</a><a href="#news">연구회 소식</a><a href="#publish">저장 방법 ↓</a></nav>
+    <nav aria-label="편집 항목"><a href="#history">연혁</a><a href="#organization">조직도</a><a href="#schools">함께하는 학교</a><a href="#resources">자료실</a><a href="#news">연구회 소식</a><a href="#publish">저장 방법 ↓</a></nav>
     <section id="history">
       <div class="line"><h2>연혁<small id="historyCount"></small></h2><button type="button" class="add" data-add="history">＋ 연혁 추가</button></div>
       <p>날짜와 제목은 필수입니다. 화살표로 항목 순서를 바꿀 수 있습니다.</p>
@@ -110,6 +111,12 @@ summary{cursor:pointer;font-weight:700}
       <p>직책만 필수입니다. 상위 직책을 먼저 입력한 뒤 해당 직책을 선택하세요. 최상위 직책은 ‘없음’으로 둡니다.</p>
       <p>홈페이지에 공개해도 되는 이름과 담당 업무만 입력하세요.</p>
       <div id="organizationRows"></div>
+    </section>
+    <section id="schools">
+      <div class="line"><h2>함께하는 학교<small id="schoolsCount"></small></h2><button type="button" class="add" data-add="schools">＋ 학교 추가</button></div>
+      <p>학교명만 입력해도 등록할 수 있습니다. 지역은 선택 사항이며, 화살표로 학교의 표시 순서를 바꿀 수 있습니다.</p>
+      <datalist id="schoolRegions"><option value="성남"></option><option value="광주"></option></datalist>
+      <div id="schoolsRows"></div>
     </section>
     <section id="resources">
       <div class="line"><h2>자료실<small id="resourcesCount"></small></h2><button type="button" class="add" data-add="resources">＋ 자료 추가</button></div>
@@ -125,7 +132,7 @@ summary{cursor:pointer;font-weight:700}
     <section id="publish">
       <h2>홈페이지에 반영하기</h2>
       <ol>
-        <li>연혁, 조직도, 자료실, 연구회 소식을 확인한 뒤 <strong>전체 데이터 복사</strong>를 누릅니다.</li>
+        <li>연혁, 조직도, 함께하는 학교, 자료실, 연구회 소식을 확인한 뒤 <strong>전체 데이터 복사</strong>를 누릅니다.</li>
         <li><strong>GitHub에서 편집</strong>을 눌러 <code>records.json</code>을 엽니다. 편집 영역에서 전체 선택(Ctrl+A) 후 붙여넣기(Ctrl+V)로 기존 내용을 교체합니다.</li>
         <li>변경 내용을 확인하고 <strong>Commit changes…</strong>를 누릅니다. <code>main</code>에 직접 저장하는 옵션을 선택하고 <strong>Commit changes</strong>를 누르면 홈페이지에 반영됩니다.</li>
       </ol>
@@ -148,12 +155,12 @@ summary{cursor:pointer;font-weight:700}
 const byId = id => document.getElementById(id);
 const editor = byId('editor'), message = byId('status'), manual = byId('manual'), result = byId('json');
 const fields = {history:['date','title','description'], organization:['role','name','parent','duty'],
-  resources:['date','title','author','url'], news:['date','title','content']};
+  schools:['name','region'], resources:['date','title','author','url'], news:['date','title','content']};
 const labels = {date:'날짜',title:'제목',description:'내용',role:'직책',name:'이름',parent:'상위 직책',duty:'담당 업무',
-  author:'작성자',url:'Google 드라이브 공유 링크',content:'내용'};
-const names = {history:'연혁',organization:'직책',resources:'자료',news:'소식'};
+  region:'지역 (선택)',author:'작성자',url:'Google 드라이브 공유 링크',content:'내용'};
+const names = {history:'연혁',organization:'직책',schools:'학교',resources:'자료',news:'소식'};
 const dates = {history:'날짜',resources:'등록일',news:'게시일'};
-const empty = {history:'연혁이',organization:'직책이',resources:'자료가',news:'소식이'};
+const empty = {history:'연혁이',organization:'직책이',schools:'학교가',resources:'자료가',news:'소식이'};
 let data = null, revision = 0, dirty = false;
 
 // Only accept share links for Drive files, folders and Google editors.
@@ -213,8 +220,9 @@ function validFormat(obj) {
     Object.entries(fields).every(([key, keys]) => Array.isArray(obj[key]) && obj[key].every(row =>
       row && typeof row === 'object' && Object.keys(row).length === keys.length &&
       keys.every(k => typeof row[k] === 'string') &&
-      (key === 'organization' || (/^\d{4}-\d{2}-\d{2}$/.test(row.date) && row.title.trim())) &&
-      (key !== 'organization' || row.role.trim())
+      (key === 'organization' ? row.role.trim() :
+       key === 'schools' ? row.name.trim() :
+       /^\d{4}-\d{2}-\d{2}$/.test(row.date) && row.title.trim())
     ));
 }
 function invalidate() {
@@ -246,7 +254,7 @@ function choices() {
 function draw(key) {
   const rows = data[key], target = byId(key+'Rows');
   target.replaceChildren();
-  byId(key+'Count').textContent = rows.length + '개';
+  byId(key+'Count').textContent = rows.length + (key==='schools'?'개교':'개');
   if (!rows.length) target.append(el('div','empty','등록된 '+empty[key]+' 없습니다.'));
   rows.forEach((row,i) => {
     const entry = el('div','entry'), heading = el('div','line'), tools = el('div','tools');
@@ -278,9 +286,11 @@ function draw(key) {
     const grid = el('div','fields');
     for (const field of fields[key]) {
       const multiline = ['description','duty','content'].includes(field);
-      const label = el('label',multiline || field==='url' ? 'full' : '',field==='date'?dates[key]:labels[field]);
+      const schoolName = key==='schools' && field==='name';
+      const label = el('label',multiline || field==='url' ? 'full' : '',schoolName?'학교명':field==='date'?dates[key]:labels[field]);
       const control = el(multiline ? 'textarea' : field==='parent' ? 'select' : 'input');
       if (field==='date') control.type='date';
+      if (field==='region')control.setAttribute('list','schoolRegions');
       if(field==='url'){
         control.type='url';
         control.placeholder='https://drive.google.com/…';
@@ -288,7 +298,7 @@ function draw(key) {
         control.autocapitalize='off';
       }
       if (multiline) control.rows=field==='content'?4:2;
-      if (['date','title','role','content','url'].includes(field)) {
+      if (schoolName || ['date','title','role','content','url'].includes(field)) {
         control.required = true;
         label.append(el('span','',' *'));
       }
@@ -400,6 +410,7 @@ async function load() {
     const response=await fetch('./records.json', {cache:'no-store'});
     if (!response.ok) throw Error();
     const records=await response.json();
+    if(records && !Object.hasOwn(records,'schools'))records.schools=[];
     if (!validFormat(records)) throw Error();
     data=records;
     for(const key of Object.keys(fields))draw(key);
